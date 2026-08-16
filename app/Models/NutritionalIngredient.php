@@ -17,7 +17,7 @@ class NutritionalIngredient extends Model
         'fiber_content',
     ];
 
-    // المكون موجود بكثير وجبات
+
     public function meals()
     {
         return $this->belongsToMany(Meal::class, 'meal_ingredients')

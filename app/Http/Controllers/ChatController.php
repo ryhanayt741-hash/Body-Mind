@@ -10,12 +10,12 @@ use App\Http\Requests\SendMessageRequest;
 
 class ChatController extends Controller
 {
-   
+
     public function createTalk(User $user)
     {
         $authUser = auth()->user();
 
-        // تجميع شروط الـ OR داخل شرط where رئيسي لحماية الاستعلام
+
         $isBlocked = Block::where(function ($query) use ($authUser, $user) {
             $query->where(function ($q) use ($authUser, $user) {
                 $q->where('blocker_id', $authUser->id)->where('blocked_id', $user->id);
@@ -59,7 +59,7 @@ class ChatController extends Controller
 
         $otherUserId = $talk->coach_id === $authUser->id ? $talk->player_id : $talk->coach_id;
 
-        // تجميع شروط الحظر لحماية الاستعلام
+
         $isBlocked = Block::where(function ($query) use ($authUser, $otherUserId) {
             $query->where(function ($q) use ($authUser, $otherUserId) {
                 $q->where('blocker_id', $authUser->id)->where('blocked_id', $otherUserId);
@@ -102,14 +102,14 @@ class ChatController extends Controller
             ], 403);
         }
 
-        // جلب الرسائل بترتيب تصاعدي (من الأقدم للأحدث) لتعرض بشكل صحيح في الشات السفلي
+
         $messages = Message::where('talk_id', $talk->id)
             ->where('is_deleted', false)
             ->with('sender:id,first_name,last_name,photo_path')
             ->oldest()
             ->get();
 
-        // تحديث حالة القراءة للرسائل المستقبلة
+
         Message::where('talk_id', $talk->id)
             ->where('sender_id', '!=', $authUser->id)
             ->update(['massages_bit' => true]);
@@ -124,7 +124,7 @@ class ChatController extends Controller
     {
         $authUser = auth()->user();
 
-        // جلب المحادثات مع بيانات الطرف الآخر بشكل صريح لكي نتمكن من عرض الاسم والصورة في فلاتر
+   
         if ($authUser->type === 'coach') {
             $talks = Talk::where('coach_id', $authUser->id)
                 ->with('player:id,first_name,last_name,photo_path')

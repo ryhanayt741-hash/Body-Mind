@@ -9,7 +9,7 @@ class AdminMiddleware
 {
 
    public function handle(Request $request, Closure $next)
-{
+   {
 
     if (Auth::check() && Auth::user()->type === 'admin') {
         return $next($request);
@@ -19,6 +19,6 @@ class AdminMiddleware
     return response()->json([
         'status'  => false,
         'message' => 'عذراً، ليس لديك الصلاحية للوصول إلى هذا القسم الخاص بالإدارة!'
-    ], 403); 
-}
+    ], 403);
+   }
 }

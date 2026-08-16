@@ -7,8 +7,6 @@ use Illuminate\Http\Request;
 
 class CoachMiddleware
 {
-
-
     public function handle(Request $request, Closure $next)
     {
         if ( Auth::user()->type !== 'coach') {

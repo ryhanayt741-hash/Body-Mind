@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\SubscriptionHistory;
 
 class Subscription extends Model
-{
+{ 
     protected $fillable = [
         'player_id',
         'coach_id',

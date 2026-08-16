@@ -15,15 +15,13 @@ class Message extends Model
         'is_deleted',
     ];
 
-    // ===== العلاقات =====
-
-    // الرسالة تبع محادثة
+   
     public function talk()
     {
         return $this->belongsTo(Talk::class);
     }
 
-    // الرسالة تبع مرسل
+
     public function sender()
     {
         return $this->belongsTo(User::class, 'sender_id');
